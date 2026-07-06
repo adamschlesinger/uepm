@@ -34,7 +34,7 @@ pub async fn run(ctx: &UEPMContext, tag: &str, dry_run: bool, yes: bool, access:
 
 ### `install`
 - Empty `packages` → installs all from `Config/UEPM.ini` (lockfile-pinned).
-- Non-empty → parses each as `@scope/name@range` or `local:./path`.
+- Non-empty → parses each as `@scope/name@range` or `file:./path`.
 - Builds a `ResolveContext`, calls `resolve_and_install` for each spec.
 - Writes updated manifest + lockfile on success.
 

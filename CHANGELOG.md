@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Global `--json` flag on all commands — structured JSON output on stdout for
+  scripting, CI, and editor tooling. Errors are emitted as `{"error": "..."}`
+  with a non-zero exit code. Interactive commands (`init`, `publish`) require
+  `--yes` when `--json` is used.
+
 ### Fixed
 
 - `uepm install` now re-resolves a dependency from the registry when its locked
