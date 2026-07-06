@@ -14,6 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with a non-zero exit code. Interactive commands (`init`, `publish`) require
   `--yes` when `--json` is used.
 
+### Fixed
+
+- `uepm install` now re-resolves a dependency from the registry when its locked
+  version no longer satisfies the range in `Config/UEPM.ini`. Previously the
+  stale locked version was installed silently after a range was edited by hand.
+
 ## [2.0.0] - 2026-05-26
 
 v2.0.0 is a complete rewrite of UEPM in Rust. The binary is fully self-contained —

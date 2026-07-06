@@ -316,11 +316,11 @@ mod tests {
         header[148..156].copy_from_slice(cksum_str.as_bytes());
 
         // Pad content to 512-byte block
-        let padded_len = ((content.len() + 511) / 512) * 512;
+        let padded_len = content.len().div_ceil(512) * 512;
         let mut tar_bytes = Vec::new();
         tar_bytes.extend_from_slice(&header);
         tar_bytes.extend_from_slice(content);
-        tar_bytes.extend(std::iter::repeat(0u8).take(padded_len - content.len()));
+        tar_bytes.extend(std::iter::repeat_n(0u8, padded_len - content.len()));
         // Two 512-byte zero blocks = end-of-archive
         tar_bytes.extend([0u8; 1024]);
 

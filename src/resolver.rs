@@ -46,6 +46,16 @@ pub fn plugin_dir_name(package: &str) -> &str {
     package.rsplit('/').next().unwrap_or(package)
 }
 
+/// True if the locked `resolved` version still satisfies `range`. Unparseable
+/// ranges or versions return false so the registry re-resolves (and surfaces
+/// the proper error for a genuinely invalid range).
+fn lock_satisfies_range(resolved: &str, range: &str) -> bool {
+    match (semver::VersionReq::parse(range), semver::Version::parse(resolved)) {
+        (Ok(req), Ok(ver)) => req.matches(&ver),
+        _ => false,
+    }
+}
+
 /// Verify that `resolved_version` satisfies `required_range`.
 /// Returns a [`UepmError::VersionConflict`] if not.
 pub fn check_conflict(
@@ -99,15 +109,16 @@ pub async fn resolve_and_install(
         let version = symlink_local(&local_path, package, ctx.uepm_plugins_dir)?;
         (version, range.to_string(), String::new())
     } else {
-        let meta = if let Some(locked) = ctx.lock.plugins.get(package) {
-            tracing::debug!("Using locked version {} for {}", locked.resolved, package);
-            crate::registry::PackageMetadata {
-                version: locked.resolved.clone(),
-                tarball: locked.tarball.clone(),
-                integrity: locked.sha512.clone(),
+        let meta = match ctx.lock.plugins.get(package) {
+            Some(locked) if lock_satisfies_range(&locked.resolved, range) => {
+                tracing::debug!("Using locked version {} for {}", locked.resolved, package);
+                crate::registry::PackageMetadata {
+                    version: locked.resolved.clone(),
+                    tarball: locked.tarball.clone(),
+                    integrity: locked.sha512.clone(),
+                }
             }
-        } else {
-            ctx.client.fetch_metadata_for_version(package, range).await?
+            _ => ctx.client.fetch_metadata_for_version(package, range).await?,
         };
 
         if ctx.verbose {
