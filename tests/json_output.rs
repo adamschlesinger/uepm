@@ -347,7 +347,7 @@ fn test_error_emits_json_on_stdout_with_nonzero_exit() {
         .unwrap();
 
     assert!(!output.status.success(), "non-zero exit expected on error");
-    assert!(output.stdout.len() > 0, "error must be on stdout, not stderr");
+    assert!(!output.stdout.is_empty(), "error must be on stdout, not stderr");
     let json: serde_json::Value =
         serde_json::from_slice(&output.stdout).expect("error output must be valid JSON");
     assert!(

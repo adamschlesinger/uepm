@@ -10,7 +10,7 @@ cargo build --release                # release binary → target/release/uepm
 cargo test                           # all tests
 cargo test registry                  # tests matching "registry" (module filter)
 cargo test install_integration       # integration test in tests/
-cargo clippy -- -D warnings          # lint (CI enforced)
+cargo clippy --all-targets -- -D warnings   # lint incl. tests (CI enforced)
 cargo fmt                            # format
 RUST_LOG=debug uepm install …        # enable tracing output
 ```
