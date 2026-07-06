@@ -46,7 +46,7 @@ Reads `UEPM_REGISTRY` env var (default `https://registry.npmjs.org`).
 2. Verify `sha512-<base64>` integrity string
 3. Strip `package/` path prefix while extracting into `UEPMPlugins/<plugin-name>/`
 
-`symlink_local(src_dir, plugins_dir, plugin_name)` — for `local:./path` installs (creates a symlink instead of copying).
+`symlink_local(src, package_name, uepm_plugins_dir)` — for `file:./path` installs (creates a symlink instead of copying).
 
 ### `resolver.rs` — Recursive Dependency Resolution
 `ResolveContext<'a>` borrows from `UEPMContext` and owns per-session mutable state (`LockFile`, resolved map).

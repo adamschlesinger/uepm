@@ -23,6 +23,7 @@ docs/
 | `specs/2026-05-10-rust-rewrite-core-cli-design.md` | Original design for the Rust rewrite of the core CLI |
 | `specs/2026-05-11-rust-rewrite-phase2-plugin-authoring-design.md` | Design for the plugin authoring phase |
 | `specs/2026-05-26-roadmap-expansion-design.md` | Phases 3–7 roadmap: `uepm search`, `uepm new`, binary distribution, studio features, monetization |
+| `specs/2026-05-28-json-output-flag-design.md` | Global `--json` output flag (Phase 3, shipped) |
 
 ## Smoke Test Checklist
 

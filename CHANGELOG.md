@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Global `--json` flag on all commands — structured JSON output on stdout for
+  scripting, CI, and editor tooling. Errors are emitted as `{"error": "..."}`
+  with a non-zero exit code. Interactive commands (`init`, `publish`) require
+  `--yes` when `--json` is used.
+
 ## [2.0.0] - 2026-05-26
 
 v2.0.0 is a complete rewrite of UEPM in Rust. The binary is fully self-contained —

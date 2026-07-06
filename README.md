@@ -43,6 +43,17 @@ uepm publish            # builds .tgz, PUTs to registry — no npm required
 | `uepm list` | Show installed plugins and engine compatibility status. |
 | `uepm publish [--tag TAG] [--dry-run] [--yes] [--access public\|restricted]` | Publish this plugin to the registry. Reads `[Plugin]` from `Config/UEPM.ini`. Requires `UEPM_TOKEN`. |
 
+### JSON output
+
+Every command accepts a global `--json` flag that emits structured JSON on stdout for scripting, CI, and editor tooling:
+
+```sh
+uepm --json list                 # [{"name": "@acme/cool-plugin", "version": "1.2.3", "compatible": true}]
+uepm --json install @acme/pkg    # [{"name": "...", "version": "...", "tarball": "...", "fresh": true}]
+```
+
+Errors are emitted as `{"error": "<message>"}` on stdout with a non-zero exit code. Interactive commands (`init`, `publish`) require `--yes` when `--json` is used.
+
 ## Project files
 
 **`Config/UEPM.ini`** — human-edited, check this in:
